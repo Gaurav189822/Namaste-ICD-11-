@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "functions": {
+    "api/auth.ts": {
+      "maxDuration": 10
+    },
+    "api/search.ts": {
+      "maxDuration": 10
+    },
+    "api/mapping/confirm.ts": {
+      "maxDuration": 10
+    },
+    "api/consent.ts": {
+      "maxDuration": 10
+    },
+    "api/audit.ts": {
+      "maxDuration": 10
+    },
+    "api/fhir/[mappingId].ts": {
+      "maxDuration": 10
+    }
+  }
+}
